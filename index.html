@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GELATO // LAB</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@400;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#557A1F;--c2:#1E2E0A;--a:#D9F99D;--l:#ffffff26}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(160deg,var(--c1),var(--c2)) fixed;color:#fff;font:400 16px/1.6 'Plus Jakarta Sans',Manrope,sans-serif;overflow-x:hidden}
+h2{font:600 clamp(2rem,4.5vw,4rem)/1.1 'Playfair Display',serif;margin-bottom:24px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:transparent;border:1px solid var(--l);border-radius:40px;padding:10px 18px}
+button.on,.fill{background:var(--a);color:#1a120c;border-color:var(--a)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 4vw;font-weight:600}
+header nav{display:flex;gap:20px}
+#word{position:fixed;top:50%;left:0;width:100%;z-index:0;text-align:center;pointer-events:none;translate:0 -50%}
+#word b{display:inline-block;font:900 clamp(44px,10.8vw,168px)/1 Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+section,footer{position:relative;z-index:2}
+#hero{height:100vh;height:100svh;min-height:600px;padding:96px 4vw 0;touch-action:pan-y;user-select:none}
+#info{max-width:300px}
+#info p{margin:6px 0 10px}
+.tel{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px;font-weight:600;font-size:14px}
+.nav{position:absolute;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+#melt{padding:100px 4vw;width:55%;min-height:80vh}
+.nums{display:flex;gap:32px;margin-top:32px}.nums b{display:block;font:600 3rem 'Playfair Display',serif;color:var(--a)}
+.solid{background:var(--c2);padding:80px 4vw;border-top:1px solid var(--l)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pod{border:1px solid var(--l);border-radius:24px;padding:20px 10px;text-align:center;background:#ffffff0a;transition:border-color .3s,box-shadow .3s}
+.pod:hover{border-color:var(--f);box-shadow:0 0 36px -10px var(--f)}
+.pod button{margin-top:8px;padding:8px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#slots{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:8px;margin-bottom:18px}
+#slots button{height:104px;border-radius:32px 32px 10px 10px;padding:0}
+footer{padding:56px 24px;text-align:center;background:var(--c2);border-top:1px solid var(--l)}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:#17100d;z-index:20;padding:24px;overflow:auto;translate:101% 0;visibility:hidden;transition:.35s}
+#cart.open{translate:0;visibility:visible}
+#cart input{width:100%;background:transparent;border:1px solid var(--l);padding:12px;margin-bottom:8px}
+.it{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--l)}
+.fly{position:fixed;width:26px;height:26px;margin:-13px;border-radius:50%;z-index:25;pointer-events:none}
+#cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px;border:1.5px solid #fff;border-radius:50%;z-index:30;pointer-events:none;display:none;mix-blend-mode:difference}
+@media(pointer:fine){#cur{display:block}}
+@media(max-width:800px){header nav{display:none}#word{top:56%}#info{max-width:none}#info p{font-size:14px}#tabs [data-i]{font-size:0;width:14px;height:14px;padding:0;align-self:center}#melt{width:100%;padding-top:50vh;background:linear-gradient(transparent 25%,var(--c2) 60%)}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><a href="#hero">GELATO // LAB</a><nav><a href="#melt">Текстура</a><a href="#shades">Вкусы</a><a href="#builder">Бокс</a></nav><button class="mag" id="openCart">Корзина (<span id="n">0</span>)</button></header>
+<div id="word"><b>PISTACHIO</b></div>
+<canvas id="gl"></canvas>
+
+<section id="hero">
+ <div id="info"><h3 id="title"></h3><p id="desc"></p><div class="tel"><span id="kc"></span><span>100% НАТУРАЛЬНО</span><span id="price"></span></div><button class="fill mag" id="add">Добавить в бокс +</button></div>
+ <div class="nav" id="tabs"></div>
+</section>
+
+<section id="melt"><h2 class="rv">01 // Медленное таяние и текстура</h2><p class="rv">Джелато взбивается медленно и подаётся теплее обычного мороженого. Поэтому текстура плотная, а вкус раскрывается сразу.</p><div class="nums rv"><div><b data-to="72">0</b>часа созревания</div><div><b data-to="25" data-s="%">0</b>воздуха</div><div><b data-to="4">0</b>вкуса</div></div></section>
+
+<section class="solid" id="shades"><h2 class="rv">02 // Четыре оттенка вкуса</h2><div class="grid" id="pods"></div></section>
+
+<section class="solid" id="builder"><h2 class="rv">03 // Конструктор своего бокса</h2>
+ <div class="rv">
+ <div class="row" id="sizes"><button class="on" data-n="4">4 позиции</button><button data-n="6">6 позиций</button><button data-n="8">8 позиций</button></div>
+ <p>Нажмите на вкус, чтобы положить его в коробку. Нажмите на ячейку, чтобы убрать.</p>
+ <div class="row" id="picks"></div><div id="slots"></div>
+ <div class="row" id="tops">
+  <label><input type="checkbox" data-k="31" data-p="40" value="фундук"> Дроблёный фундук</label>
+  <label><input type="checkbox" data-k="16" data-p="50" value="малина"> Сублимированная малина</label>
+  <label><input type="checkbox" data-k="27" data-p="60" value="трюфельная крошка"> Трюфельная крошка</label>
+ </div>
+ <p id="calc"></p><button class="fill mag" id="box">Добавить набор в корзину</button><p id="warn"></p>
+ </div>
+</section>
+<footer>GELATO // LAB<br>Демонстрационная витрина. Возможны следы орехов и молока.</footer>
+
+<aside id="cart"><button id="close">Закрыть</button><div id="items"></div><h3 id="sum"></h3><form id="order"><input placeholder="Имя" required><input type="tel" placeholder="Телефон" required><button class="fill">Оформить заказ</button><p></p></form></aside>
+<div id="cur"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],G=window.gsap,ST=window.ScrollTrigger;
+if(G&&ST)G.registerPlugin(ST);
+const F=[
+ {w:'PISTACHIO',ru:'ФИСТАШКА',c1:'#557A1F',c2:'#1E2E0A',a:'#D9F99D',body:'#d6e3a8',glaze:'#6f8f2f',dark:'#3f5516',bit:'#c5d86d',d:'Сицилийская фисташка с морской солью.',k:240,p:450},
+ {w:'STRAWBERRY',ru:'КЛУБНИКА',c1:'#BE185D',c2:'#4C0519',a:'#FBCFE8',body:'#ffd9e0',glaze:'#d91e5b',dark:'#850c34',bit:'#ff5a6e',d:'Спелая фермерская клубника и сливки.',k:210,p:420},
+ {w:'CARAMEL',ru:'КАРАМЕЛЬ',c1:'#B45309',c2:'#451A03',a:'#FDE68A',body:'#fbe8bd',glaze:'#b8660f',dark:'#6e3505',bit:'#f0b45a',d:'Солёная карамель и обжаренный пекан.',k:270,p:440},
+ {w:'CHOCOLATE',ru:'ШОКОЛАД',c1:'#3E2723',c2:'#140C0A',a:'#E7E5E4',body:'#b98b6c',glaze:'#3a1c10',dark:'#190a05',bit:'#8a5638',d:'Бельгийский тёмный шоколад 72%.',k:290,p:470}];
+let cur=0,paint=()=>{};
+
+/* Слайдер */
+function fit(){const b=$('#word b');b.style.scale=Math.min(1,innerWidth*.92/b.offsetWidth)}
+function info(){const f=F[cur];$('#title').textContent=f.w+' // '+f.ru;$('#desc').textContent=f.d;$('#kc').textContent=f.k+' ККАЛ';$('#price').textContent=f.p+' ₽';$$('#tabs [data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===cur))}
+function go(i,dir){
+ i=(i+4)%4;if(i===cur)return;dir=dir||Math.sign(i-cur);cur=i;const f=F[i],b=$('#word b');info();paint();
+ const vars={'--c1':f.c1,'--c2':f.c2,'--a':f.a},swap=()=>{b.textContent=f.w;fit()};
+ if(!G){for(const k in vars)document.documentElement.style.setProperty(k,vars[k]);swap();return}
+ G.to(document.documentElement,{...vars,duration:.75,ease:'power3.out'});
+ G.killTweensOf(b);
+ G.timeline().to(b,{x:-dir*innerWidth,duration:.25,ease:'power2.in'}).add(swap).fromTo(b,{x:dir*innerWidth},{x:0,duration:.75,ease:'power3.out',immediateRender:false});
+ G.fromTo('#info>*',{y:20,opacity:0},{y:0,opacity:1,stagger:.06,overwrite:true});
+}
+$('#tabs').innerHTML='<button data-s="-1" aria-label="Назад">←</button>'+F.map((f,i)=>`<button data-i="${i}" aria-label="${f.ru}">${f.w}</button>`).join('')+'<button data-s="1" aria-label="Вперёд">→</button>';
+$('#tabs').onclick=e=>{const d=e.target.dataset;if(d.s)go(cur+ +d.s,+d.s);else if(d.i)go(+d.i)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1);if(e.key==='Escape')$('#cart').classList.remove('open')});
+let lock=0;
+addEventListener('wheel',e=>{const d=Math.sign(e.deltaY);if(scrollY>5||!d||e.target.closest('#cart')||cur+d<0||cur+d>3)return;e.preventDefault();if(Date.now()>lock){lock=Date.now()+900;go(cur+d,d)}},{passive:false});
+
+/* Вращение за центр, свайп по краям */
+const st={spin:-.3,p:0,jump:0,drag:0,vel:0,tilt:0};
+let ptr=null;
+$('#hero').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;ptr={x:e.clientX,y:e.clientY,last:e.clientX,model:Math.abs(e.clientX-innerWidth/2)<Math.min(innerWidth*.25,200)}});
+addEventListener('pointermove',e=>{if(ptr&&ptr.model){st.vel=(e.clientX-ptr.last)*.012;st.drag+=st.vel;ptr.last=e.clientX}});
+addEventListener('pointerup',e=>{if(ptr&&!ptr.model){const x=e.clientX-ptr.x,d=x<0?1:-1;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(e.clientY-ptr.y))go(cur+d,d)}ptr=null});
+addEventListener('pointercancel',()=>ptr=null);
+
+/* Корзина */
+let cart=[];
+function draw(){$('#n').textContent=cart.length;$('#items').innerHTML=cart.map((c,i)=>`<div class="it"><span>${c[0]}<br>${c[1]} ₽</span><button data-del="${i}">Убрать</button></div>`).join('')||'<p>Корзина пуста. Выберите вкус.</p>';$('#sum').textContent='Итого: '+cart.reduce((s,c)=>s+c[1],0)+' ₽'}
+function put(name,price,from,color){
+ cart.push([name,price]);draw();
+ if(!G||!from){$('#cart').classList.add('open');return}
+ const a=from.getBoundingClientRect(),b=$('#openCart').getBoundingClientRect(),d=document.createElement('i');
+ d.className='fly';d.style.background=color||F[cur].a;document.body.append(d);
+ G.set(d,{left:a.left+a.width/2,top:a.top+a.height/2});
+ G.to(d,{left:b.left+b.width/2,duration:.7,ease:'none'});
+ G.to(d,{top:b.top+b.height/2,duration:.7,ease:'back.in(1.8)',onComplete(){d.remove();G.fromTo('#openCart',{scale:1.3},{scale:1,duration:.6,ease:'elastic.out(1,.5)'})}});
+}
+$('#add').onclick=e=>put(F[cur].ru,F[cur].p,e.target);
+$('#openCart').onclick=()=>$('#cart').classList.add('open');
+$('#close').onclick=()=>$('#cart').classList.remove('open');
+$('#items').onclick=e=>{if(e.target.dataset.del){cart.splice(+e.target.dataset.del,1);draw()}};
+$('#order').onsubmit=e=>{e.preventDefault();e.target.querySelector('p').textContent=cart.length?'Демо-режим: заказ не отправлен.':'Сначала добавьте товар.'};
+
+/* SVG-эскимо */
+function art(f,i){
+ const bits=Array.from({length:18},(_,k)=>{const x=38+(k*29)%66,y=28+(k*17)%78,r=3+k%3,rot=k*47;
+  return i===1?`<path d="M${x} ${y-r}q${r*2} ${r} 0 ${r*2.5}q-${r*2} -${r*1.5} 0 -${r*2.5}" fill="${f.bit}"/>`
+  :i===3?`<rect x="${x}" y="${y}" width="${r*2}" height="${r*1.5}" rx="1" fill="${f.bit}" transform="rotate(${rot} ${x} ${y})"/>`
+  :`<ellipse cx="${x}" cy="${y}" rx="${r*1.4}" ry="${r*.8}" fill="${f.bit}" stroke="${f.dark}" transform="rotate(${rot} ${x} ${y})"/>`}).join('');
+ return `<svg width="140" height="220" viewBox="0 0 140 220" role="img" aria-label="Эскимо: ${f.ru}">
+ <defs><linearGradient id="g${i}"><stop stop-color="${f.dark}"/><stop offset=".35" stop-color="${f.glaze}"/><stop offset=".8" stop-color="${f.glaze}"/><stop offset="1" stop-color="${f.dark}"/></linearGradient><linearGradient id="w${i}"><stop stop-color="#9b6b38"/><stop offset=".45" stop-color="#e2b77d"/><stop offset="1" stop-color="#8d5f30"/></linearGradient></defs>
+ <ellipse cx="72" cy="212" rx="38" ry="6" fill="#0006"/>
+ <rect x="58" y="150" width="24" height="62" rx="12" fill="url(#w${i})"/><path d="M65 170v32M75 176v26" stroke="#7a4f25" opacity=".4"/>
+ <path d="M24 58C24 -3 116 -3 116 58V150q0 16-16 16H40q-16 0-16-16z" fill="${f.body}"/>
+ <path d="M24 58C24 -3 116 -3 116 58V112c-4 14-14 16-16 2s-12-16-15 6-4 30-13 29-6-30-14-32-10 24-19 22-5-24-11-27S27 122 24 108z" fill="url(#g${i})"/>
+ ${bits}
+ <path d="M37 98V55q2-28 22-36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".4"/></svg>`;
+}
+$('#pods').innerHTML=F.map((f,i)=>`<div class="pod rv" style="--f:${f.a}">${art(f,i)}<h3>${f.ru}</h3><p>${f.p} ₽</p><button data-v="${i}">Показать</button> <button data-q="${i}">В корзину</button></div>`).join('');
+$('#pods').onclick=e=>{const d=e.target.dataset;if(d.q)put(F[d.q].ru,F[d.q].p,e.target,F[d.q].a);if(d.v){go(+d.v);scrollTo({top:0,behavior:'smooth'})}};
+$$('.pod').forEach(c=>{
+ c.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=c.getBoundingClientRect();c.style.transform=`perspective(800px) rotateX(${((e.clientY-r.top)/r.height-.5)*-14}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg)`};
+ c.onpointerleave=()=>c.style.transform='';
+});
+
+/* Конструктор */
+let size=4,box=[];
+function calc(){
+ $('#slots').innerHTML=Array.from({length:size},(_,i)=>{const f=F[box[i]];return `<button data-r="${i}" aria-label="${f?'Убрать '+f.ru:'Пустая ячейка'}" style="background:${f?f.glaze:'transparent'}">${f?'':'+'}</button>`}).join('');
+ const t=$$('#tops input:checked'),n=box.length,sum=k=>t.reduce((s,x)=>s+ +x.dataset[k],0);
+ const kcal=box.reduce((s,i)=>s+F[i].k,0)+n*sum('k'),price=box.reduce((s,i)=>s+F[i].p,0)+n*sum('p');
+ $('#calc').textContent=`Заполнено ${n} из ${size}. Вес ${n*(80+t.length*5)} г, ${kcal} ккал, ${price} ₽.`;$('#warn').textContent='';
+ return price;
+}
+$('#picks').innerHTML=F.map((f,i)=>`<button data-i="${i}">+ ${f.ru}</button>`).join('');
+$('#picks').onclick=e=>{const i=e.target.dataset.i;if(i&&box.length<size){box.push(+i);calc();G&&G.from(`#slots [data-r="${box.length-1}"]`,{scale:.4,duration:.6,ease:'elastic.out(1,.5)'})}};
+$('#slots').onclick=e=>{const r=e.target.dataset.r;if(r&&box[r]!==undefined){box.splice(+r,1);calc()}};
+$('#sizes').onclick=e=>{const n=+e.target.dataset.n;if(!n)return;size=n;box=box.slice(0,n);$$('#sizes button').forEach(b=>b.classList.toggle('on',b===e.target));calc()};
+$('#tops').onchange=calc;
+$('#box').onclick=e=>{const price=calc();if(box.length<size){$('#warn').textContent='Заполните все ячейки коробки.';return}const t=$$('#tops input:checked').map(x=>x.value).join(', ');put(`Бокс ${size}: ${box.map(i=>F[i].ru).join(', ')}${t?'; топпинги: '+t:''}`,price,e.target);box=[];calc()};
+
+/* 3D */
+function init3d(){
+ const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,100);C.position.z=12;
+ const env=new THREE.Scene();
+ [[-6,2,4,1.5,8],[6,3,1,3,6],[0,7,0,6,6]].forEach(([x,y,z,w,h])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:0xffffff,side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)});
+ S.environment=new THREE.PMREMGenerator(R).fromScene(env,.03).texture;
+ S.add(new THREE.HemisphereLight(0xfff4e8,0x33221a,.45));
+ const key=new THREE.DirectionalLight(0xffdfba,1.1);key.position.set(3,5,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0005;S.add(key);
+ const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(-4,2,-5);S.add(rim);
+
+ const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+ const tex=(draw)=>{const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
+ const grain=tex(c=>{c.fillStyle='#888';c.fillRect(0,0,256,256);for(let i=0;i<2500;i++){c.fillStyle=i%2?'#aaa':'#666';c.beginPath();c.arc(Math.random()*256,Math.random()*256,Math.random()*2.5,0,7);c.fill()}});
+ const wood=tex(c=>{c.fillStyle='#c99a62';c.fillRect(0,0,256,256);for(let x=0;x<256;x+=9){c.strokeStyle=x%2?'#8d5f30':'#ddb57f';c.lineWidth=1+x%3;c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+12,80,x-10,170,x+4,256);c.stroke()}});wood.encoding=THREE.sRGBEncoding;
+ const gloss=()=>new THREE.MeshPhysicalMaterial({roughness:.14,clearcoat:1,clearcoatRoughness:.08,reflectivity:1});
+ const glazeM=gloss(),bitM=gloss();bitM.roughness=.45;
+ const bodyM=new THREE.MeshStandardMaterial({roughness:.65,bumpMap:grain,bumpScale:.025});
+ const woodM=new THREE.MeshStandardMaterial({map:wood,roughness:.75});
+
+ const root=new THREE.Group(),pop=new THREE.Group();S.add(root);root.add(pop);pop.position.y=.5;
+ const mesh=(g,m,p=pop)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+ const slab=(fn,depth,bevel)=>{const s=new THREE.Shape();fn(s);const g=new THREE.ExtrudeGeometry(s,{depth,bevelThickness:bevel,bevelSize:bevel,bevelSegments:10,curveSegments:48});g.translate(0,0,-depth/2);return g};
+ mesh(slab(s=>{s.moveTo(-1,.8);s.absarc(0,.8,1,Math.PI,0,true);s.lineTo(1,-1.15);s.quadraticCurveTo(1,-1.45,.65,-1.45);s.lineTo(-.65,-1.45);s.quadraticCurveTo(-1,-1.45,-1,-1.15)},.5,.18),bodyM);
+ mesh(slab(s=>{s.moveTo(-1.01,.8);s.absarc(0,.8,1.01,Math.PI,0,true);s.lineTo(1.01,-.1);
+  for(let i=1;i<=60;i++){const x=1.01-i*2.02/60;s.lineTo(x,-.15+Math.sin(x*7)*.22+Math.sin(x*13)*.08)}},.56,.2),glazeM);
+ /* объёмные капли */
+ [[-.65,-.25,.4],[-.05,-.15,.7],[.55,-.3,.35]].forEach(([x,y,len])=>[.42,-.42].forEach(z=>{
+  mesh(new THREE.CylinderGeometry(.11,.08,len,20),glazeM).position.set(x,y-len/2,z);
+  mesh(new THREE.SphereGeometry(.115,20,16),glazeM).position.set(x,y-len,z);
+ }));
+ const stick=mesh(new THREE.CylinderGeometry(.23,.23,1.6,32),woodM);stick.position.y=-2.25;stick.scale.z=.4;
+ const tip=mesh(new THREE.SphereGeometry(.23,32,16),woodM);tip.position.y=-3.05;tip.scale.z=.4;
+ const shapes=[new THREE.DodecahedronGeometry(.09),new THREE.IcosahedronGeometry(.08,0),new THREE.BoxGeometry(.13,.07,.07),new THREE.TetrahedronGeometry(.1)];
+ for(let n=0;n<35;){
+  const x=Math.random()*1.7-.85,y=.2+Math.random()*1.45;
+  if(y>.8&&x*x+(y-.8)**2>.78)continue;
+  const o=mesh(shapes[n%4],bitM);o.position.set(x,y,n%3?.49:-.49);o.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);o.scale.setScalar(.6+Math.random()*.8);n++;
+ }
+ const cloud=new THREE.Group();S.add(cloud);
+ const geos=[new THREE.SphereGeometry(.17,20,16).scale(.65,1.35,.65),new THREE.ConeGeometry(.19,.4,20).rotateX(Math.PI),new THREE.IcosahedronGeometry(.19,0).scale(.8,1.3,.5),new THREE.BoxGeometry(.3,.3,.13)];
+ const bits=Array.from({length:24},(_,i)=>{const o=mesh(geos[0],bitM,cloud),a=i/24*Math.PI*2,r=2.1+i%4*.55,y=Math.sin(i*2.4)*2.5;o.position.set(Math.cos(a)*r,y,Math.sin(a)*r*.6);o.scale.setScalar(.6+(i%5)*.15);o.userData={y,i};return o});
+ let glb=null;
+ if(THREE.GLTFLoader)new THREE.GLTFLoader().load('https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/main/2.0/Avocado/glTF-Binary/Avocado.glb',g=>{
+  g.scene.traverse(o=>{if(o.isMesh){const old=o.material,m=gloss();m.map=old.map;m.normalMap=old.normalMap;o.material=m}});
+  const b=new THREE.Box3().setFromObject(g.scene);g.scene.position.sub(b.getCenter(new THREE.Vector3()));
+  glb=new THREE.Group();glb.add(g.scene);glb.scale.setScalar(1.2/b.getSize(new THREE.Vector3()).length());glb.position.set(2.3,-1.4,.5);glb.visible=cur===0;cloud.add(glb);
+ },undefined,e=>console.warn('GLB не загрузился',e));
+
+ let first=true;
+ paint=()=>{
+  const f=F[cur];
+  [[bodyM,f.body],[glazeM,f.glaze],[bitM,f.bit]].forEach(([m,h])=>{const c=lin(h);G&&!first?G.to(m.color,{r:c.r,g:c.g,b:c.b,duration:.75}):m.color.copy(c)});
+  rim.color.copy(lin(f.a));bits.forEach(o=>o.geometry=geos[cur]);if(glb)glb.visible=cur===0;
+  if(G&&!first){
+   G.to(st,{spin:'+='+Math.PI*2,duration:1.4,ease:'elastic.out(1,0.7)'});
+   G.fromTo(st,{jump:.7},{jump:0,duration:1.4,ease:'elastic.out(1,0.7)'});
+   G.fromTo(cloud.scale,{x:.3,y:.3,z:.3},{x:1,y:1,z:1,duration:.75,ease:'power3.out'});
+  }
+  first=false;
+ };
+ paint();
+ if(G&&ST)G.to(st,{p:1,ease:'none',scrollTrigger:{trigger:'#melt',start:'top bottom',end:'top 20%',scrub:true}});
+ const resize=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};
+ addEventListener('resize',resize);resize();
+ addEventListener('pointermove',e=>st.tilt=e.clientX/innerWidth-.5);
+ R.setAnimationLoop(t=>{
+  if($('#shades').getBoundingClientRect().top<=0)return;
+  if(!ptr){st.vel*=.94;st.drag+=st.vel}
+  const mob=innerWidth<=800,hw=Math.tan(THREE.MathUtils.degToRad(17.5))*12*C.aspect;
+  root.scale.setScalar(mob?Math.min(.6,C.aspect*1.2):Math.min(.95,C.aspect*.75));
+  root.position.set(mob?0:st.p*hw*.5,(mob?-1:0)+Math.sin(t*.0012)*.12+st.jump,0);
+  root.rotation.set(0,st.spin+st.drag+st.tilt*.5+Math.sin(t*.0006)*.2,-.08+st.p*.25);
+  cloud.position.copy(root.position);cloud.rotation.y=t*.00012;
+  bits.forEach(o=>{o.rotation.x=t*.0005+o.userData.i;o.rotation.y=t*.0007;o.position.y=o.userData.y+Math.sin(t*.001+o.userData.i)*.2;o.position.z=mob?-2:Math.sin(o.userData.i/24*Math.PI*2)*1.6});
+  R.render(S,C);
+ });
+}
+try{init3d()}catch(e){console.warn('3D недоступно',e);$('#gl').remove();paint=()=>{}}
+
+/* Появления и счётчики */
+const nums=$$('[data-to]');
+if(G&&ST){
+ G.fromTo('#word',{opacity:1},{opacity:0,ease:'none',scrollTrigger:{trigger:'#melt',start:'top bottom',end:'top 65%',scrub:true}});
+ ST.batch('.rv',{start:'top 88%',once:true,onEnter:els=>G.fromTo(els,{y:50,opacity:0},{y:0,opacity:1,duration:.8,stagger:.1,ease:'power3.out',clearProps:'transform,opacity'})});
+ G.set('.rv',{opacity:0});
+ nums.forEach(el=>{const v={n:0};G.to(v,{n:+el.dataset.to,duration:1.4,scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:()=>el.textContent=Math.round(v.n)+(el.dataset.s||'')})});
+}else{
+ nums.forEach(el=>el.textContent=el.dataset.to+(el.dataset.s||''));
+ addEventListener('scroll',()=>$('#word').style.opacity=Math.max(0,1-scrollY/(innerHeight*.35)));
+}
+
+/* Курсор и магнит */
+addEventListener('pointermove',e=>{const s=e.target.closest('a,button,label')?2.2:1,c=$('#cur');G?G.to(c,{x:e.clientX,y:e.clientY,scale:s,duration:.2,overwrite:true}):c.style.transform=`translate(${e.clientX}px,${e.clientY}px) scale(${s})`});
+$$('.mag').forEach(b=>{b.onpointermove=e=>{if(!G||e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();G.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.4,duration:.3})};b.onpointerleave=()=>G&&G.to(b,{x:0,y:0,duration:.4})});
+info();draw();calc();fit();document.fonts.ready.then(()=>{fit();ST&&ST.refresh()});addEventListener('resize',fit);
+</script>
+</body>
+</html>
